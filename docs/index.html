@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fa">
+  <title>Заявка № 853933 · Линия</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand"><img src="logo.svg" width="36" height="36" alt="">Линия</div>
+    <div class="subtitle">Кабинет покупателя</div>
+    <label class="picker"><span>Демо</span>
+      <select aria-label="Демонстрация состояний заявки" id="scenario" disabled>
+        <option value="received">Заявка принята</option>
+        <option value="matching" selected>Идёт подбор</option>
+        <option value="ready">Предложение готово</option>
+        <option value="paid">Счёт оплачен</option>
+      </select>
+    </label>
+  </div></header>
+  <main class="wrap">
+    <section id="intro" class="heading"></section>
+    <div id="summary" aria-live="polite"><p>Загружаем заявку…</p></div>
+    <section class="list" aria-labelledby="itemsTitle" hidden>
+      <div class="tools">
+        <h2 id="itemsTitle">Состав заявки</h2>
+        <div id="tabs" role="group" aria-label="Фильтр по подбору"></div>
+        <label class="search">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="q" aria-label="Поиск по наименованию или артикулу" placeholder="Название или артикул">
+        </label>
+      </div>
+      <div id="count" aria-live="polite" class="sr"></div>
+      <table aria-label="Запрошенные товары и варианты поставщика">
+        <thead><tr><th>№</th><th>Ваша заявка</th><th>Предложение поставщика</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th>Срок отгрузки</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+      <div id="empty" hidden><h3>Позиции не найдены</h3><p>Проверьте название, артикул или выбранный фильтр.</p><button id="clear">Сбросить фильтры</button></div>
+      <footer id="total"></footer>
+    </section>
+  </main>
+  <dialog aria-labelledby="payerTitle"><div id="details"></div></dialog>
+</body></html>
